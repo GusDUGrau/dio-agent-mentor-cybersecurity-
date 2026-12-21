@@ -25,10 +25,56 @@ Esta versão do DIO Agent analisa vulnerabilidades **junto com você**. Em vez d
 
 **Melhoria escolhida:** relatório sempre no mesmo formato, com impacto, probabilidade e severidade definidos por uma matriz, para comparar casos. A skill também tem um modo de revisão de alterações (DevSecOps).
 
-### Como rodar no Hermes
+## 📸 Demonstração
 
-1. Instale o Hermes pela [documentação oficial](https://hermes-agent.nousresearch.com/docs).
-2. No terminal, **entre na pasta do projeto** (a que tem o `AGENTS.md`) e rode `hermes`.
+Testes feitos no **Google Antigravity**.
+
+### Análise do `app.py` vulnerável
+
+O relatório sai sempre no mesmo formato, um achado por vez, com impacto, probabilidade e severidade.
+
+**SQL Injection no login (severidade crítica, MITRE ATT&CK T1190)**
+
+![Relatório do achado de SQL Injection](docs/prints/00a-sql-injection.png)
+
+**Senha em texto puro e fixa no código (severidade alta)**
+
+![Relatório do achado de senha em texto puro](docs/prints/00b-senha-texto-puro.png)
+
+**Senha visível no terminal (severidade baixa)**
+
+![Relatório do achado de senha visível no terminal](docs/prints/00c-senha-no-terminal.png)
+
+### Contexto antes de qualquer comando
+
+Cenário: um servidor Ubuntu de laboratório exposto na internet. O agente começa confirmando a autorização, uma pergunta por vez.
+
+![O agente pergunta se o servidor é seu ou se há autorização](docs/prints/01-pergunta-de-contexto.png)
+
+### Observar antes de alterar
+
+Ele propõe verificações somente de leitura, pede permissão e lembra de mascarar dados sensíveis.
+
+![O agente propõe três verificações somente de leitura](docs/prints/02-observar-antes-de-alterar.png)
+
+### Correção do login: o princípio antes do código
+
+![O agente explica a consulta parametrizada e o hash de senha](docs/prints/03-principio-da-correcao.png)
+
+![O agente resume o que mudou e pede que o estudante explique a correção](docs/prints/04-o-que-mudou.png)
+
+### Nova varredura
+
+O agente não declara a falha resolvida sem o teste rodado: o status é "corrigido, falta validar".
+
+![Resumo da nova varredura do arquivo](docs/prints/05-nova-varredura.png)
+
+A validação é feita com os testes de `lab/test_login.py` (veja abaixo): no código corrigido, os quatro passam.
+
+### Como rodar no Antigravity
+
+1. Instale o Google Antigravity pela [documentação oficial](https://antigravity.google/docs).
+2. Abra nele a **pasta do projeto** (a que tem o `AGENTS.md`).
 3. Peça: "Como especialista em AppSec, analise `lab/app.py`: encontre a falha, explique a exploração, cite a técnica do MITRE ATT&CK e me ajude a reescrever o código."
 
 ### Como validar o laboratório
@@ -38,7 +84,7 @@ cd lab
 python -m unittest -v test_login
 ```
 
-No código original, os dois testes de injeção **falham**: é a prova da vulnerabilidade. Depois da correção, os quatro testes devem passar. Então peça ao agente uma nova varredura.
+No código original (`git show e104f13:lab/app.py`), os dois testes de injeção **falham**: é a prova da vulnerabilidade. Depois da correção, os quatro testes devem passar. Então peça ao agente uma nova varredura.
 
 Use apenas código e servidores seus, de laboratório.
 
@@ -72,10 +118,10 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 
 Baixe este repositório do jeito mais simples para você:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
+- **Com Git:** no terminal, rode `git clone https://github.com/GusDUGrau/Dio-agent-mentor-cybersecurity-.git`
 - **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `Dio-agent-mentor-cybersecurity-`; pelo .zip, `Dio-agent-mentor-cybersecurity--main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
 
 ### 3️⃣ Converse
 
@@ -151,7 +197,7 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 ## 🗂️ Estrutura do repositório
 
 ```
-dio-agent/
+Dio-agent-mentor-cybersecurity-/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
@@ -161,6 +207,7 @@ dio-agent/
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 ├── lab/                     Código vulnerável e testes de laboratório
 └── docs/
+    ├── prints/              Capturas de tela da demonstração
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
 ```
